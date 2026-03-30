@@ -1,0 +1,21 @@
+# ── Step 1: upgrade pip ────────────────────────────────────────
+# python -m pip install --upgrade pip
+
+# ── Step 2: PyTorch with CUDA 13.0 ────────────────────────────
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+
+# ── Step 3: everything else ────────────────────────────────────
+# pip install -r requirements.txt
+
+transformers>=4.40.0
+accelerate>=0.28.0
+datasets>=2.18.0
+tokenizers>=0.19.0
+huggingface-hub>=0.22.0
+
+# TensorBoard (for loss curves + prediction samples)
+tensorboard>=2.14.0
+
+pyyaml>=6.0
+tqdm>=4.66.0
+numpy>=1.24.0

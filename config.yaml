@@ -1,0 +1,59 @@
+# config.yaml — Qwen2.5 LoRA training configuration
+
+# ── Model ──────────────────────────────────────────────────────
+model_name:  "Qwen/Qwen2.5-1.5B-Instruct"
+torch_dtype: "bfloat16"          # float32 | float16 | bfloat16
+
+# ── Data source ────────────────────────────────────────────────
+# Choose ONE of the two modes below:
+
+# MODE A — load directly from HuggingFace Hub (recommended)
+data_source:     "huggingface"
+hf_dataset_name: "tatsu-lab/alpaca"   # 52,002 instruction examples
+hf_split:        "train"
+hf_cache_dir:    null                 # null = HF default cache (~/.cache/huggingface)
+max_samples:     null                 # null = use all 52K; set e.g. 5000 for quick tests
+
+# MODE B — load from a local JSONL file
+# (comment out MODE A above and uncomment these lines)
+# data_source: "local"
+# data_path:   "dataset.jsonl"
+# max_samples: null
+
+# ── Sequence length ────────────────────────────────────────────
+max_length: 512
+
+# ── LoRA ───────────────────────────────────────────────────────
+lora_r:       8
+lora_alpha:   16                  # scaling = alpha / r  → keep alpha = 2×r
+lora_dropout: 0.05
+
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# ── Training ───────────────────────────────────────────────────
+epochs:                      3
+batch_size:                  2
+gradient_accumulation_steps: 4    # effective batch = 2 × 4 = 8
+lr:                          0.0002
+weight_decay:                0.01
+warmup_ratio:                0.03
+max_grad_norm:               1.0
+
+# ── Output & logging ───────────────────────────────────────────
+output_dir:         "./lora_output"
+save_every_n_steps: 50
+log_every_n_steps:  10
+
+# TensorBoard prediction samples (logged each epoch)
+num_predict_samples:    3
+predict_max_new_tokens: 128
+
+# ── Misc ───────────────────────────────────────────────────────
+seed: 42
